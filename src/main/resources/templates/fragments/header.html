@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<header th:fragment="header" class="site-header">
+    <a class="logo" th:href="@{/}">☆ Stars over me</a>
+
+    <nav class="main-nav">
+        <a th:href="@{/}">홈</a>
+        <a th:href="@{/posts}">게시판</a>
+        <a th:href="@{/map}">내 지도</a>
+        <!-- 구독 : 비회원은 로그인 화면으로 이동하고, 로그인하면 구독 화면으로 돌아옴 -->
+        <a sec:authorize="isAnonymous()" th:href="@{/login(redirect='/subscription')}">구독</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/subscription}">구독</a>
+    </nav>
+
+    <form class="header-search" th:action="@{/posts}" method="get">
+        <input type="search" name="keyword" placeholder="게시글·장소 검색">
+    </form>
+
+    <div class="header-actions" sec:authorize="isAnonymous()">
+        <a class="login-link" th:href="@{/login}">로그인</a>
+        <a class="signup-link" th:href="@{/signup}">회원가입</a>
+    </div>
+
+    <div class="header-actions" sec:authorize="isAuthenticated()">
+        <strong id="headerNickname"></strong>
+        <a th:href="@{/admin/reports}" sec:authorize="hasRole('ADMIN')">관리자 페이지</a>
+        <div class="notification-wrap">
+            <button id="notificationButton" type="button" aria-label="알림">
+                🔔<span id="notificationBadge" class="notification-badge" hidden></span>
+            </button>
+            <div id="notificationPanel" class="notification-panel" hidden>
+                <div class="notification-panel-header">
+                    <strong>알림</strong>
+                    <div class="notification-actions">
+                        <button id="notificationReadAllButton" type="button">모두 읽음</button>
+                        <button id="notificationDeleteAllButton" type="button">전체 삭제</button>
+                    </div>
+                </div>
+                <div class="notification-tabs">
+                    <button type="button" class="active" data-notification-tab="all">전체</button>
+                    <button type="button" data-notification-tab="unread">안 읽음</button>
+                </div>
+                <div id="notificationList" class="notification-list"></div>
+            </div>
+            <div id="notificationMenu" class="notification-menu" hidden>
+                <button id="notificationDeleteButton" type="button">삭제</button>
+            </div>
+        </div>
+        <a th:href="@{/chat-rooms}" class="chat-link">
+            채팅<span id="chatBadge" class="chat-badge" hidden></span>
+        </a>
+        <a th:href="@{/mypage}">마이페이지</a>
+        <button id="logoutButton" type="button">로그아웃</button>
+    </div>
+    <script th:src="@{/js/header.js}"></script>
+    <script th:src="@{/js/notification/notification.js}"></script>
+</header>
+
+</body>
+</html>

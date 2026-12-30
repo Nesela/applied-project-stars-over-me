@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<section th:fragment="comments" id="commentSection" class="comment-section"
+         th:data-login="${#authorization.expression('isAuthenticated()')}">
+    <h2 class="comment-title">댓글 <span id="commentCount">0</span></h2>
+
+    <div class="comment-form" sec:authorize="isAuthenticated()">
+        <div class="comment-avatar"></div>
+
+        <div class="comment-input-box">
+            <textarea id="commentInput"
+                      maxlength="1000"
+                      placeholder="댓글을 입력하세요"></textarea>
+
+            <div class="comment-form-bottom">
+                <span id="commentLength">0 / 1000</span>
+                <button id="commentCreateButton" type="button">등록</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="commentList" class="comment-list"></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+.profile-actions {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-actions[hidden] {
+    display: none;
+}
+
+.mypage-counts button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.profile-follow-tabs {
+    margin: 0 0 8px;
+}
+
+.profile-follow-tabs button {
+    padding: 10px 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: #68718f;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.profile-follow-tabs button[aria-pressed="true"] {
+    border-bottom-color: #26305e;
+    color: #26305e;
+    font-weight: 700;
+}
+
+.profile-follow-tabs .profile-follow-close {
+    margin-left: auto;
+    padding: 0 8px;
+    font-size: 22px;
+}
+
+.profile-follow-body {
+    height: min(420px, 60vh);
+    overflow-y: auto;
+}
+
+.profile-follow-item {
+    padding: 10px 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eef1f8;
+}
+
+.profile-follow-item a {
+    min-width: 0;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-follow-item .mypage-avatar {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+}
+
+.profile-follow-item strong,
+.profile-follow-item span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-follow-item span {
+    margin-top: 3px;
+    color: #7b84a3;
+    font-size: 13px;
+}
+
+.profile-follow-item .post-button {
+    flex: none;
+}
+
+@media (max-width: 640px) {
+    .mypage-profile {
+        flex-wrap: wrap;
+    }
+
+    .profile-actions {
+        width: 100%;
+    }
+
+    .profile-actions .post-button {
+        flex: 1;
+    }
+}
+.mypage-profile { border-color: #e7ebf4; border-radius: 20px; background: #fff; box-shadow: 0 14px 34px rgba(32,39,67,.09); }

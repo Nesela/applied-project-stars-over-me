@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stars over me</title>
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/map.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="main-page">
+    <section class="region-filter">
+        <strong>지역</strong>
+        <button class="active" type="button" data-region-id="">전국</button>
+        <button type="button" data-region-id="1">서울특별시</button>
+        <button type="button" data-region-id="2">강원 춘천시</button>
+        <button type="button" data-region-id="3">강원 강릉시</button>
+        <button type="button" data-region-id="4">경북 안동시</button>
+        <button type="button" data-region-id="5">대전광역시</button>
+        <button type="button" data-region-id="6">충북 청주시</button>
+        <button type="button" data-region-id="7">전북 전주시</button>
+        <button type="button" data-region-id="8">대구광역시</button>
+        <button type="button" data-region-id="9">부산광역시</button>
+        <button type="button" data-region-id="10">제주특별자치도</button>
+    </section>
+
+    <p id="mapStatus" role="status" hidden></p>
+    <section class="main-top">
+        <div id="mainMap" class="main-map"></div>
+
+        <aside class="main-side">
+            <section id="selectedPost" class="selected-post"></section>
+
+            <section class="observation-index">
+                <div class="section-heading">
+                    <h2>오늘의 관측 지수</h2>
+                    <button type="button" popovertarget="scoreGuide">산출 기준</button>
+                </div>
+                <!-- 산출 기준 팝오버 : 배점은 ObservationIndexCalculator 와 같아야 함 -->
+                <div id="scoreGuide" class="score-guide" popover>
+                    <h3>관측지수 산출 기준</h3>
+                    <p>별을 보기 좋은 정도를 100점 만점으로 계산합니다. 구름, 빛, 습도, 먼지가 적고 달이 어두울수록 점수가 높습니다.</p>
+                    <ul>
+                        <li><span>구름량</span><meter max="30" value="30"></meter><strong>30</strong></li>
+                        <li><span>광공해</span><meter max="30" value="20"></meter><strong>20</strong></li>
+                        <li><span>월령</span><meter max="30" value="15"></meter><strong>15</strong></li>
+                        <li><span>강수확률</span><meter max="30" value="15"></meter><strong>15</strong></li>
+                        <li><span>습도</span><meter max="30" value="10"></meter><strong>10</strong></li>
+                        <li><span>미세먼지</span><meter max="30" value="5"></meter><strong>5</strong></li>
+                        <li><span>초미세먼지</span><meter max="30" value="5"></meter><strong>5</strong></li>
+                    </ul>
+                    <p>강수확률이 60% 이상이면 최대 20점으로 제한하고, 일부 정보가 없으면 그 항목을 빼고 계산합니다.</p>
+                </div>
+                <div id="observationIndex"></div>
+            </section>
+        </aside>
+    </section>
+
+    <section class="main-bottom">
+        <section class="popular-posts">
+            <div class="section-heading">
+                <h2>지역별 사진</h2>
+                <a th:href="@{/posts(sort=likes)}">더보기</a>
+            </div>
+            <div id="popularPostList" class="popular-post-list"></div>
+        </section>
+
+        <div class="main-bottom-side">
+            <!-- 천문현상 : 이번 달 제목 / 이번 달 설명 / 오늘(없으면 가장 가까운 예정) -->
+            <section class="astro-event">
+                <div class="section-heading">
+                    <h2 th:text="|${currentMonth}월 천문현상|">12월 천문현상</h2>
+                </div>
+                <p class="astro-event-monthly"
+                   th:text="${monthlyEvent ?: '이번 달 천문현상 정보가 없습니다.'}">이번 달 천문현상</p>
+                <p class="astro-event-description"
+                   th:if="${monthlyDescription}"
+                   th:text="${monthlyDescription}">이번 달 천문현상 설명</p>
+                <p class="astro-event-daily"
+                   th:text="${dailyEvent ?: '예정된 천문현상이 없습니다.'}">오늘의 천문현상</p>
+            </section>
+
+            <section class="observation-spots">
+                <div class="section-heading">
+                    <h2>관측 명소</h2>
+                    <a th:href="@{/spots}">전체</a>
+                </div>
+                <div id="observationSpotList" class="observation-spot-list"></div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/js/common/observation-index.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/map/map-loader.js}"></script>
+<script th:src="@{/js/map/photo-marker.js}"></script>
+<script th:src="@{/js/map/main-map.js}"></script>
+</body>
+</html>

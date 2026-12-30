@@ -1,8 +1,10 @@
+.env
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+.env
 
 ### STS ###
 .apt_generated
@@ -31,3 +33,10 @@ build/
 
 ### VS Code ###
 .vscode/
+/.env
+
+### 게시글 테스트 업로드 파일 ###
+uploads/
+.DS_Store
+/src/main/resources/static/images/
+/docs/db/temp.sql

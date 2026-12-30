@@ -1,3 +1,105 @@
 spring:
+  # 오류 응답에 내부 코드 정보(stack trace)를 넣지 않음
+  web:
+    error:
+      include-stacktrace: never
   application:
     name: starsoverme
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/stars_over_me
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  rabbitmq:
+    # 브로커가 메시지를 받았는지 ConfirmCallback 으로 알려줌
+    publisher-confirm-type: correlated
+    # 큐를 못 찾은 메시지를 버리지 않고 ReturnsCallback 으로 돌려줌
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        # 컨슈머 예외 시 바로 재시도 (1초 → 2초, 최초 1번 + 재시도 2번 = 총 3번)
+        retry:
+          enabled: true
+          max-retries: 2
+          initial-interval: 1000
+          multiplier: 2
+        # 재시도 다 실패하면 큐에 다시 넣지 않고 DLX → mail_dlq 로 보냄
+        default-requeue-rejected: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          # Gmail 이 응답하지 않을 때 컨슈머가 무한 대기하지 않도록 제한 (ms)
+          connectiontimeout: 5000 # 서버 연결
+          timeout: 10000 # 응답 읽기
+          writetimeout: 5000 # 데이터 전송
+server:
+  port: ${PORT}
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 3600000
+  refreshExpiration: 1209600000
+
+
+light-pollution:
+  base-url: https://www.lightpollutionmap.info/api/queryraster
+  api-key: ${LIGHT_POLLUTION_API_KEY}
+  layer: viirs_2025
+
+kakao:
+  javascript-key: ${KAKAO_JAVASCRIPT_KEY:}
+
+data-go-kr:
+  api-key: ${DATA_GO_KR_API_KEY:}
+  kma-base-url: https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0
+  air-base-url: https://apis.data.go.kr/B552584/ArpltnInforInqireSvc
+
+data-go-kr-moon:
+  api-key: ${DATA_GO_KR_MOON_API_KEY:}
+  moon-age-base-url: https://apis.data.go.kr/B090041/openapi/service/LunPhInfoService
+  moon-rise-set-base-url: https://apis.data.go.kr/B090041/openapi/service/RiseSetInfoService
+  astro-event-base-url: https://apis.data.go.kr/B090041/openapi/service/AstroEventInfoService
+
+open-meteo:
+  base-url: https://api.open-meteo.com/v1/forecast
+
+tour-api:
+  service-key: ${TOUR_API_KEY:}
+
+toss:
+  secret-key: ${TOSS_SECRET_KEY:}
+  client-key: ${TOSS_CLIENT_KEY:}
+
+# 모니터링 : 서버 안(127.0.0.1)에서만 접속 가능
+management:
+  server:
+    port: 9091
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+  metrics:
+    tags:
+      application: starsoverme

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내 촬영 지도 - Stars over me</title>
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/map.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="map-page">
+    <h1 id="mapTitle">내 촬영 지도</h1>
+    <div id="mapNotice" role="status">
+        <p id="mapMessage">촬영 지도를 불러오는 중입니다.</p>
+        <a id="subscriptionLink" href="/subscription" hidden>구독 안내 및 결제</a>
+    </div>
+
+    <section class="map-layout" hidden>
+        <aside class="map-side">
+            <div class="map-side-header">
+                <div>
+                    <h2 id="photoListTitle">사진 위치 관리</h2>
+                    <div id="archiveFilters" role="group" aria-label="지도 표시 항목" hidden>
+                        <button type="button" aria-pressed="true" aria-controls="photoList map">기본 아카이빙</button>
+                        <button type="button" aria-pressed="false" aria-controls="favoriteList favoriteMap">관심 관측지</button>
+                    </div>
+                    <p id="photoHelp">체크하면 내 지도에 표시됩니다. 변경 사항은 자동 저장됩니다.</p>
+                </div>
+            </div>
+
+            <div id="photoList" class="map-photo-list">
+                <p role="status">사진을 불러오는 중입니다.</p>
+            </div>
+            <template id="photoItem">
+                <label class="map-photo-item">
+                    <input type="checkbox">
+                    <img loading="lazy" alt="">
+                    <span><strong></strong><small></small></span>
+                    <small class="visibility-status" role="status"></small>
+                </label>
+            </template>
+
+            <div id="favoriteList" class="map-photo-list" aria-live="polite" hidden></div>
+            <section id="favoriteStats" class="map-stats" hidden>
+                <h2>관심 관측지 통계</h2>
+                <div><strong id="favoriteCount">0</strong><span>관심 관측지</span></div>
+                <div><strong id="favoriteRegions">0</strong><span>지역</span></div>
+            </section>
+            <section id="photoStats" class="map-stats">
+                <h2>아카이브 통계</h2>
+                <div>
+                    <strong id="locationCount">0</strong>
+                    <span>촬영 장소</span>
+                </div>
+                <div>
+                    <strong id="photoCount">0</strong>
+                    <span>사진</span>
+                </div>
+                <div>
+                    <strong id="regionCount">0</strong>
+                    <span>지역</span>
+                </div>
+            </section>
+        </aside>
+
+        <div class="map-column">
+            <section id="sharing" hidden>
+                <fieldset id="visibilityOptions">
+                    <legend>공개 범위</legend>
+                    <label><input type="radio" name="visibility" value="PUBLIC"><span>전체 공개</span></label>
+                    <label><input type="radio" name="visibility" value="FOLLOWER"><span>팔로우 공개</span></label>
+                    <label><input type="radio" name="visibility" value="PRIVATE"><span>비공개</span></label>
+                </fieldset>
+                <p id="sharingStatus" role="status"></p>
+            </section>
+            <div id="map" class="map-canvas"></div>
+            <div id="favoriteMap" class="map-canvas" hidden></div>
+        </div>
+    </section>
+
+    <section class="map-archive" hidden>
+        <h2>완성한 기록</h2>
+        <div class="map-archive-list"></div>
+        <template id="archiveCard">
+            <article>
+                <a><img loading="lazy" alt=""></a>
+                <strong></strong>
+                <span></span>
+            </article>
+        </template>
+    </section>
+</main>
+
+<script th:src="@{/js/map/map-loader.js}"></script>
+<script th:src="@{/js/map/photo-marker.js}"></script>
+<script th:src="@{/js/map/map.js}"></script>
+</body>
+</html>
